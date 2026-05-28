@@ -1,0 +1,67 @@
+@model Web.ViewModels.Policies.PolicyViewModel
+@{
+    ViewData["Title"] = "Policy Details";
+}
+
+<div class="card border-0 shadow-sm rounded-4 mt-3">
+    <div class="card-header bg-white border-bottom pt-4 px-4 pb-3 d-flex justify-content-between align-items-center">
+        <h4 class="fw-bold text-primary mb-0"><i class="bi bi-file-earmark-text me-2"></i>@ViewData["Title"]</h4>
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm me-2"><i class="bi bi-pencil"></i> Edit</a>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Back to List</a>
+        </div>
+    </div>
+    <div class="card-body p-4">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <h6 class="text-muted fw-bold border-bottom pb-2">Basic Information</h6>
+                <table class="table table-borderless table-sm">
+                    <tr><th class="text-muted" style="width: 40%">Policy Number</th><td class="fw-bold text-primary">@Model.PolicyNumber</td></tr>
+                    <tr><th class="text-muted">Insured Name</th><td class="fw-semibold">@Model.InsuredName</td></tr>
+                    <tr><th class="text-muted">Contact Number</th><td>@Model.ContactNumber</td></tr>
+                    <tr><th class="text-muted">Email Address</th><td>@Model.EmailAddress</td></tr>
+                    <tr><th class="text-muted">Citizenship/ID</th><td>@Model.CitizenshipNumber</td></tr>
+                </table>
+            </div>
+
+            <div class="col-md-6">
+                <h6 class="text-muted fw-bold border-bottom pb-2">Property & Insurance Details</h6>
+                <table class="table table-borderless table-sm">
+                    <tr><th class="text-muted" style="width: 40%">Property Type</th><td>@Model.PropertyTypeName</td></tr>
+                    <tr><th class="text-muted">Construction Type</th><td>@Model.ConstructionTypeName</td></tr>
+                    <tr><th class="text-muted">Year Built / Floors</th><td>@Model.YearBuilt / @Model.NumberOfFloors</td></tr>
+                    <tr><th class="text-muted">Sum Insured</th><td class="fw-semibold">NPR @Model.SumInsuredAmount.ToString("N2")</td></tr>
+                    <tr><th class="text-muted">Premium Amount</th><td class="fw-semibold text-success">NPR @Model.PremiumAmount.ToString("N2")</td></tr>
+                    <tr><th class="text-muted">Risk Type</th><td><span class="badge bg-info text-dark">@Model.RiskTypeName</span></td></tr>
+                    <tr><th class="text-muted">Period</th><td>@Model.StartDate.ToShortDateString() - @Model.EndDate.ToShortDateString()</td></tr>
+                </table>
+            </div>
+
+            <div class="col-12 mt-4">
+                <h6 class="text-muted fw-bold border-bottom pb-2">Location & Map</h6>
+                <p class="mb-2"><i class="bi bi-geo-alt-fill text-danger me-1"></i><strong>@Model.MunicipalityName, @Model.DistrictName, @Model.ProvinceName</strong> <span class="text-muted small">(Lat: @Model.Latitude, Lng: @Model.Longitude)</span></p>
+                <div id="map" class="rounded-3 border shadow-sm w-100" style="height: 400px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://maps.googleapis.com/maps/api/js?key=@Model.GoogleMapsApiKey"></script>
+    <script>
+        function initMap() {
+            const center = { lat: @Model.Latitude, lng: @Model.Longitude };
+            const map = new google.maps.Map(document.getElementById("map"), {
+                zoom: 15,
+                center: center,
+                mapTypeId: "roadmap",
+            });
+            new google.maps.Marker({
+                position: center,
+                map: map,
+                title: '@Html.Raw(Model.PolicyNumber)'
+            });
+        }
+        window.addEventListener('load', initMap);
+    </script>
+}

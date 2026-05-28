@@ -1,0 +1,15 @@
+using System;
+using System.Collections.Generic;
+using Application.Common.Caching;
+using Application.DTOs;
+using MediatR;
+
+namespace Application.Features.Lookups.Queries.GetAllRiskTypes
+{
+    public record GetAllRiskTypesQuery(string? SearchTerm = null) : IRequest<IEnumerable<LookupItemDto>>, ICacheable
+    {
+        public string CacheKey => CacheKeys.RiskTypesAll(SearchTerm);
+        public TimeSpan? Expiration => TimeSpan.FromHours(1);
+        public IEnumerable<string>? Tags => new[] { CacheKeys.Tags.RiskTypes };
+    }
+}

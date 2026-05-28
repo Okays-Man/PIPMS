@@ -1,0 +1,213 @@
+﻿@model Web.ViewModels.Dashboard.DashboardIndexViewModel
+@{
+    ViewData["Title"] = "Analytics Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0 text-dark">Analytics Dashboard</h2>
+
+    <form method="get" id="groupingForm">
+        <div class="btn-group shadow-sm bg-white rounded-pill p-1 border" role="group">
+            <input type="radio" class="btn-check" name="groupingType" id="grpProvince" value="Province"
+            @(Model.GroupingType == "Province" ? "checked" : "") onchange="document.getElementById('groupingForm').submit();">
+            <label class="btn btn-outline-primary border-0 rounded-pill px-4 fw-semibold" for="grpProvince">Province</label>
+
+            <input type="radio" class="btn-check" name="groupingType" id="grpDistrict" value="District"
+            @(Model.GroupingType == "District" ? "checked" : "") onchange="document.getElementById('groupingForm').submit();">
+            <label class="btn btn-outline-primary border-0 rounded-pill px-4 fw-semibold" for="grpDistrict">District</label>
+        </div>
+    </form>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4 d-flex align-items-center relative overflow-hidden">
+                <div class="me-4">
+                    <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <i class="bi bi-files fs-3"></i>
+                    </div>
+                </div>
+                <div>
+                    <h6 class="text-muted fw-semibold text-uppercase mb-1">Total Policies</h6>
+                    <h2 class="fw-bold mb-0">@Model.TotalPolicies.ToString("N0")</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4 d-flex align-items-center">
+                <div class="me-4">
+                    <div class="bg-success bg-opacity-10 text-success p-3 rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <i class="bi bi-cash-stack fs-3"></i>
+                    </div>
+                </div>
+                <div>
+                    <h6 class="text-muted fw-semibold text-uppercase mb-1">Total Premium Vol.</h6>
+                    <h2 class="fw-bold text-success mb-0">NPR @Model.TotalPremium.ToString("N0")</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4 d-flex align-items-center">
+                <div class="me-4">
+                    <div class="bg-warning bg-opacity-10 text-warning p-3 rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <i class="bi bi-trophy fs-3"></i>
+                    </div>
+                </div>
+                <div>
+                    <h6 class="text-muted fw-semibold text-uppercase mb-1">Top @Model.GroupingType</h6>
+                    <h2 class="fw-bold mb-0">@Model.TopRegion</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-4 px-4 pb-0">
+                <h5 class="fw-bold text-dark mb-0"><i class="bi bi-map me-2 text-primary"></i>Risk Overlays</h5>
+            </div>
+            <div class="card-body p-4">
+                <div id="map" class="rounded-3 border w-100" style="height: 400px; display: flex; align-items: center; justify-content: center; background: #e9ecef;">
+                    <span class="text-muted"><i class="bi bi-geo-alt-fill"></i> Loading Map...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-4 px-4 pb-0">
+                <h5 class="fw-bold text-dark mb-0"><i class="bi bi-pie-chart-fill me-2 text-success"></i>Premium by @Model.GroupingType</h5>
+            </div>
+            <div class="card-body p-4 d-flex justify-content-center align-items-center relative">
+                <canvas id="premiumChart" style="max-height: 350px;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-white border-bottom pt-4 px-4 pb-3">
+                <h5 class="fw-bold text-dark mb-0">Detailed Statistics</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light text-muted small text-uppercase">
+                            <tr>
+                                <th class="px-4 py-3 border-bottom-0">Region (@Model.GroupingType)</th>
+                                <th class="text-end py-3 border-bottom-0">Total Policies</th>
+                                <th class="text-end px-4 py-3 border-bottom-0">Total Premium (NPR)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="border-top-0">
+                            @foreach (var stat in Model.Statistics.OrderByDescending(s => s.TotalPremiumAmount))
+                            {
+                                <tr>
+                                    <td class="px-4 py-3 fw-semibold text-dark">@stat.GroupName</td>
+                                    <td class="text-end py-3">
+                                        <span class="badge bg-secondary bg-opacity-10 text-secondary px-2 py-1 rounded-pill">
+                                            @stat.PolicyCount
+                                        </span>
+                                    </td>
+                                    <td class="text-end px-4 py-3 fw-bold text-success">
+                                        @stat.TotalPremiumAmount.ToString("N2")
+                                    </td>
+                                </tr>
+                            }
+                            @if (!Model.Statistics.Any())
+                            {
+                                <tr><td colspan="3" class="text-center text-muted py-4">No data available.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+        var labels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Statistics.Select(s => s.GroupName)));
+        var data = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Statistics.Select(s => s.TotalPremiumAmount)));
+        var backgroundColors = ['#1b6ec2', '#10b981', '#f59e0b', '#6366f1', '#ec4899', '#14b8a6', '#8b5cf6'];
+
+        var ctx = document.getElementById('premiumChart').getContext('2d');
+        new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+        labels: labels,
+        datasets: [{
+        data: data,
+        backgroundColor: backgroundColors,
+        borderWidth: 2,
+        borderColor: '#ffffff',
+        hoverOffset: 4
+        }]
+        },
+        options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '75%',
+        plugins: {
+        legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } },
+        tooltip: {
+        callbacks: {
+        label: function(context) { return ' NPR ' + context.parsed.toLocaleString(); }
+        }
+        }
+        }
+        }
+        });
+        });
+    </script>
+
+    <script src="https://maps.googleapis.com/maps/api/js?key=@Model.GoogleMapsApiKey"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function () {
+        const map = new google.maps.Map(document.getElementById('map'), {
+        zoom: 7,
+        center: { lat: 27.7172, lng: 85.3240 },
+        mapTypeId: 'roadmap'
+        });
+
+        try {
+        const response = await fetch('/Home/GetHeatmapData');
+        const points = await response.json();
+        points.forEach(p => {
+        const normalizedWeight = parseFloat(p.weight) || 1000;
+
+        const circleRadius = Math.max(4500, Math.min(30000, normalizedWeight * 0.45));
+        const circleOpacity = Math.max(0.15, Math.min(0.60, normalizedWeight / 100000));
+
+        new google.maps.Circle({
+        strokeColor: '#ff2d55',
+        strokeOpacity: 0.35,
+        strokeWeight: 1,
+        fillColor: '#ff2d55',
+        fillOpacity: circleOpacity,
+        map: map,
+        center: { lat: p.latitude, lng: p.longitude },
+        radius: circleRadius
+        });
+        });
+        } catch(e) {
+        console.error("Failed to load map risk overlays", e);
+        }
+        });
+    </script>
+}

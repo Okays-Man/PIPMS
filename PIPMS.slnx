@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/Domain/">
+    <Project Path="Domain/Domain.csproj" />
+  </Folder>
+  <Project Path="Application/Application.csproj" />
+  <Project Path="Infrastructure/Infrastructure.csproj">
+    <BuildDependency Project="Domain/Domain.csproj" />
+  </Project>
+  <Project Path="Tests/Tests.csproj" Id="901027fe-d327-4a3c-aee4-b64e58cd575e" />
+  <Project Path="Web/Web.csproj">
+    <BuildDependency Project="Application/Application.csproj" />
+    <BuildDependency Project="Domain/Domain.csproj" />
+    <BuildDependency Project="Infrastructure/Infrastructure.csproj" />
+  </Project>
+</Solution>

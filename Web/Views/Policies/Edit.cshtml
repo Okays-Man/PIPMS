@@ -1,0 +1,221 @@
+@model Web.ViewModels.Policies.PolicyFormViewModel
+@{
+    ViewData["Title"] = "Edit Policy";
+}
+
+<div class="card border-0 shadow-sm rounded-4 mt-3">
+    <div class="card-header bg-white border-bottom pt-4 px-4 pb-3 d-flex justify-content-between align-items-center">
+        <h4 class="fw-bold text-primary mb-0"><i class="bi bi-pencil-square me-2"></i>@ViewData["Title"]</h4>
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Back</a>
+    </div>
+    <div class="card-body p-4">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4"></div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h6 class="text-muted fw-bold border-bottom pb-2">Basic Information</h6>
+                    <div class="mb-3"><label asp-for="PolicyNumber" class="form-label"></label><input asp-for="PolicyNumber" class="form-control" readonly /><span asp-validation-for="PolicyNumber" class="text-danger small"></span></div>
+                    <div class="mb-3"><label asp-for="InsuredName" class="form-label"></label><input asp-for="InsuredName" class="form-control" /><span asp-validation-for="InsuredName" class="text-danger small"></span></div>
+                    <div class="mb-3"><label asp-for="ContactNumber" class="form-label"></label><input asp-for="ContactNumber" class="form-control" /><span asp-validation-for="ContactNumber" class="text-danger small"></span></div>
+                    <div class="mb-3"><label asp-for="EmailAddress" class="form-label"></label><input asp-for="EmailAddress" class="form-control" /><span asp-validation-for="EmailAddress" class="text-danger small"></span></div>
+                    <div class="mb-3"><label asp-for="CitizenshipNumber" class="form-label"></label><input asp-for="CitizenshipNumber" class="form-control" /><span asp-validation-for="CitizenshipNumber" class="text-danger small"></span></div>
+                </div>
+
+                <div class="col-md-6">
+                    <h6 class="text-muted fw-bold border-bottom pb-2">Property & Insurance Details</h6>
+                    <div class="row">
+                        <div class="col-6 mb-3"><label asp-for="PropertyTypeId" class="form-label"></label><select asp-for="PropertyTypeId" asp-items="Model.PropertyTypes" class="form-select"><option value="">-- Select --</option></select><span asp-validation-for="PropertyTypeId" class="text-danger small"></span></div>
+                        <div class="col-6 mb-3"><label asp-for="ConstructionTypeId" class="form-label"></label><select asp-for="ConstructionTypeId" asp-items="Model.ConstructionTypes" class="form-select"><option value="">-- Select --</option></select><span asp-validation-for="ConstructionTypeId" class="text-danger small"></span></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6 mb-3"><label asp-for="YearBuilt" class="form-label"></label><input asp-for="YearBuilt" class="form-control" type="number" /><span asp-validation-for="YearBuilt" class="text-danger small"></span></div>
+                        <div class="col-6 mb-3"><label asp-for="NumberOfFloors" class="form-label"></label><input asp-for="NumberOfFloors" class="form-control" type="number" /><span asp-validation-for="NumberOfFloors" class="text-danger small"></span></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6 mb-3"><label asp-for="SumInsuredAmount" class="form-label"></label><input asp-for="SumInsuredAmount" class="form-control" type="number" step="0.01" /><span asp-validation-for="SumInsuredAmount" class="text-danger small"></span></div>
+                        <div class="col-6 mb-3"><label asp-for="PremiumAmount" class="form-label"></label><input asp-for="PremiumAmount" class="form-control" type="number" step="0.01" /><span asp-validation-for="PremiumAmount" class="text-danger small"></span></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 mb-3"><label asp-for="RiskTypeId" class="form-label"></label><select asp-for="RiskTypeId" asp-items="Model.RiskTypes" class="form-select"><option value="">-- Select --</option></select><span asp-validation-for="RiskTypeId" class="text-danger small"></span></div>
+                        <div class="col-6 mb-3"><label asp-for="StartDate" class="form-label"></label><input asp-for="StartDate" class="form-control" type="date" /><span asp-validation-for="StartDate" class="text-danger small"></span></div>
+                        <div class="col-6 mb-3"><label asp-for="EndDate" class="form-label"></label><input asp-for="EndDate" class="form-control" type="date" /><span asp-validation-for="EndDate" class="text-danger small"></span></div>
+                    </div>
+                </div>
+
+                <div class="col-12 mt-4">
+                    <h6 class="text-muted fw-bold border-bottom pb-2">Location & Map Coordinates</h6>
+                    <div class="row">
+                        <div class="col-md-4 mb-3"><label asp-for="ProvinceId" class="form-label"></label><select asp-for="ProvinceId" asp-items="Model.Provinces" class="form-select"><option value="">-- Select --</option></select><span asp-validation-for="ProvinceId" class="text-danger small"></span></div>
+                        <div class="col-md-4 mb-3"><label asp-for="DistrictId" class="form-label"></label><select asp-for="DistrictId" class="form-select"><option value="">-- Select --</option></select><span asp-validation-for="DistrictId" class="text-danger small"></span></div>
+                        <div class="col-md-4 mb-3"><label asp-for="MunicipalityId" class="form-label"></label><select asp-for="MunicipalityId" class="form-select"><option value="">-- Select --</option></select><span asp-validation-for="MunicipalityId" class="text-danger small"></span></div>
+                    </div>
+
+                    <div class="row mb-2">
+                        <div class="col-12">
+                            <label class="form-label text-primary"><i class="bi bi-pin-map-fill"></i> Pin Property Location</label>
+                            <input id="pac-input" class="form-control mb-2 shadow-sm" type="text" placeholder="Search places to jump map..." />
+                            <div id="map" class="rounded-3 border shadow-sm w-100" style="height: 400px;"></div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-6 mb-3"><label asp-for="Latitude" class="form-label"></label><input asp-for="Latitude" class="form-control bg-light" readonly id="lat-input" /><span asp-validation-for="Latitude" class="text-danger small"></span></div>
+                        <div class="col-md-6 mb-3"><label asp-for="Longitude" class="form-label"></label><input asp-for="Longitude" class="form-control bg-light" readonly id="lng-input" /><span asp-validation-for="Longitude" class="text-danger small"></span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 border-top pt-3 text-end">
+                <button type="submit" class="btn btn-primary px-5 fw-bold"><i class="bi bi-save me-1"></i> Update Policy</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://maps.googleapis.com/maps/api/js?key=@Model.GoogleMapsApiKey&libraries=places"></script>
+    <script>
+        const provinceSelect = document.getElementById('ProvinceId');
+        const districtSelect = document.getElementById('DistrictId');
+        const municipalitySelect = document.getElementById('MunicipalityId');
+
+        let initialDistrictId = '@(Model.DistrictId == Guid.Empty ? "" : Model.DistrictId.ToString())';
+        let initialMunicipalityId = '@(Model.MunicipalityId == Guid.Empty ? "" : Model.MunicipalityId.ToString())';
+
+        async function updateDistricts() {
+            const provinceId = provinceSelect.value;
+            const currentSelection = initialDistrictId || districtSelect.value;
+
+            districtSelect.innerHTML = '<option value="">-- Select --</option>';
+            municipalitySelect.innerHTML = '<option value="">-- Select --</option>';
+            municipalitySelect.disabled = true;
+
+            if (!provinceId) {
+                districtSelect.disabled = true;
+                return;
+            }
+            districtSelect.disabled = false;
+
+            try {
+                const response = await fetch(`/Lookups/Districts/ByProvince/${provinceId}`);
+                if (!response.ok) throw new Error('Network error');
+                const districtsData = await response.json();
+                
+                districtsData.forEach(d => {
+                    const option = document.createElement('option');
+                    option.value = d.id;
+                    option.text = d.name;
+                    districtSelect.appendChild(option);
+                });
+
+                if (currentSelection) {
+                    const lowerSelection = currentSelection.toLowerCase();
+                    if (districtsData.some(d => d.id.toLowerCase() === lowerSelection)) {
+                        districtSelect.value = lowerSelection;
+                    }
+                }
+            } catch(e) { console.error("Failed to load districts", e); }
+            
+            initialDistrictId = ''; 
+            updateMunicipalities();
+        }
+
+        async function updateMunicipalities() {
+            const districtId = districtSelect.value;
+            const currentSelection = initialMunicipalityId || municipalitySelect.value;
+
+            municipalitySelect.innerHTML = '<option value="">-- Select --</option>';
+
+            if (!districtId) {
+                municipalitySelect.disabled = true;
+                return;
+            }
+            municipalitySelect.disabled = false;
+
+            try {
+                const response = await fetch(`/Lookups/Municipalities/ByDistrict/${districtId}`);
+                if (!response.ok) throw new Error('Network error');
+                const municipalitiesData = await response.json();
+
+                municipalitiesData.forEach(m => {
+                    const option = document.createElement('option');
+                    option.value = m.id;
+                    option.text = m.name;
+                    municipalitySelect.appendChild(option);
+                });
+
+                if (currentSelection) {
+                    const lowerSelection = currentSelection.toLowerCase();
+                    if (municipalitiesData.some(m => m.id.toLowerCase() === lowerSelection)) {
+                        municipalitySelect.value = lowerSelection;
+                    }
+                }
+            } catch(e) { console.error("Failed to load municipalities", e); }
+            
+            initialMunicipalityId = ''; 
+        }
+
+        provinceSelect.addEventListener('change', updateDistricts);
+        districtSelect.addEventListener('change', updateMunicipalities);
+        updateDistricts();
+
+        function initMap() {
+            const latInput = document.getElementById("lat-input");
+            const lngInput = document.getElementById("lng-input");
+
+            let startLat = parseFloat(latInput.value) || 27.7172;
+            let startLng = parseFloat(lngInput.value) || 85.3240;
+            const center = { lat: startLat, lng: startLng };
+
+            const map = new google.maps.Map(document.getElementById("map"), {
+                zoom: 15,
+                center: center,
+                mapTypeId: "roadmap",
+            });
+
+            const marker = new google.maps.Marker({
+                position: center,
+                map: map,
+                draggable: true,
+                animation: google.maps.Animation.DROP
+            });
+
+            marker.addListener("dragend", () => {
+                const pos = marker.getPosition();
+                latInput.value = pos.lat().toFixed(6);
+                lngInput.value = pos.lng().toFixed(6);
+            });
+
+            map.addListener("click", (e) => {
+                const pos = e.latLng;
+                marker.setPosition(pos);
+                latInput.value = pos.lat().toFixed(6);
+                lngInput.value = pos.lng().toFixed(6);
+            });
+
+            const input = document.getElementById("pac-input");
+            const searchBox = new google.maps.places.SearchBox(input);
+            map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
+
+            searchBox.addListener("places_changed", () => {
+                const places = searchBox.getPlaces();
+                if (places.length == 0) return;
+
+                const bounds = new google.maps.LatLngBounds();
+                places.forEach((place) => {
+                    if (!place.geometry || !place.geometry.location) return;
+                    marker.setPosition(place.geometry.location);
+                    latInput.value = place.geometry.location.lat().toFixed(6);
+                    lngInput.value = place.geometry.location.lng().toFixed(6);
+
+                    if (place.geometry.viewport) bounds.union(place.geometry.viewport);
+                    else bounds.extend(place.geometry.location);
+                });
+                map.fitBounds(bounds);
+            });
+        }
+        window.addEventListener('load', initMap);
+    </script>
+}

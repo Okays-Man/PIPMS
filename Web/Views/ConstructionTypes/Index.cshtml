@@ -1,0 +1,53 @@
+@model Web.ViewModels.Lookups.ConstructionType.ConstructionTypeIndexViewModel
+@{
+    ViewData["Title"] = "Construction Types";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="text-primary fw-bold mb-0">Construction Types</h3>
+    <a asp-action="Create" class="btn btn-primary fw-bold shadow-sm"><i class="bi bi-plus-lg"></i> Add Construction Type</a>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="card-body bg-light border-bottom p-3">
+        <form method="get" class="row g-2">
+            <div class="col-md-4">
+                <input asp-for="SearchTerm" class="form-control" placeholder="Search by name..." />
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-secondary w-100"><i class="bi bi-search"></i> Search</button>
+            </div>
+        </form>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light text-muted small text-uppercase">
+                <tr>
+                    <th class="px-4 py-3">Construction Type Name</th>
+                    <th class="text-end px-4 py-3">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.ConstructionTypes)
+                {
+                    <tr>
+                        <td class="px-4 py-3 fw-semibold text-dark">@item.Name</td>
+                        <td class="text-end px-4">
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary shadow-sm"><i class="bi bi-pencil"></i></a>
+                            <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this type?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger shadow-sm"><i class="bi bi-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.ConstructionTypes.Any())
+                {
+                    <tr><td colspan="2" class="text-center text-muted py-4">No construction types found.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer bg-white pt-3 border-top-0">
+        <partial name="_PaginationPartial" model="Model.Pagination" />
+    </div>
+</div>
