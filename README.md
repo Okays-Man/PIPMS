@@ -58,7 +58,7 @@ A robust, enterprise-grade web application built with **.NET 10**, strictly adhe
 ### 1. Prerequisites
 - **SDK**: .NET 10.0 SDK installed.
 - **Database**: SQL Server 2019+ running locally or remotely.
-- **Caching **: Redis instance running on `localhost:6379`. 
+- **Caching**: Redis instance running on `localhost:6379`. 
 - **Docker (For Testing Purposes)**: Required to be running locally if you plan to execute the integration test suite, as the tests use Testcontainers to dynamically spin up an isolated MS SQL Server container.
 
 ### 2. Database Configuration & Migrations
