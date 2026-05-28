@@ -70,7 +70,7 @@ dotnet ef database update --project Infrastructure/Infrastructure.csproj --start
 ```
 *(Note: Applying migrations will automatically run `AppDbContext.DataSeeding.cs` to set up initial locations, property types, policies, and the default administrator).*
 
-### 3. Generate Database Script (Deliverable Requirement)
+### 3. Generate Database Script
 If you require a raw `.sql` script containing the schema and seed data for direct execution on a database server, run the following command from the root directory:
 ```bash
 dotnet ef migrations script -o DatabaseScript.sql --project Infrastructure/Infrastructure.csproj --startup-project Web/Web.csproj
