@@ -77,7 +77,22 @@ dotnet ef migrations script -o DatabaseScript.sql --project Infrastructure/Infra
 ```
 This will generate a `DatabaseScript.sql` file in your root folder.
 
-### 4. Configure the Google Maps API Key
+### 4. Set the Startup Project to Web
+To ensure the application runs, migrates, and debugs correctly, the startup project must be set to the **Web** project.
+
+* **Using Visual Studio**:
+  Right-click the **Web** project in the Solution Explorer and select **Set as StartUp Project**.
+* **Using JetBrains Rider**:
+  In the run configurations dropdown at the top right of the interface, select **Web** (or **Web: https**) as the active configuration.
+* **Using VS Code**:
+  Ensure your `.vscode/launch.json` is configured to target `Web.csproj` for debugging, or execute commands from the `Web` directory.
+* **Using .NET CLI (Alternative)**:
+  Instead of running commands from the root with paths, you can navigate directly into the Web project directory:
+  ```bash
+  cd Web
+  dotnet run
+  ```
+### 5. Configure the Google Maps API Key
 The application requires a valid Google Maps API Key (with Maps JavaScript API and Places API enabled). Configure this securely using the .NET Secret Manager.
 
 Run the following command from the project root:
@@ -85,7 +100,7 @@ Run the following command from the project root:
 dotnet user-secrets set "GoogleMaps:ApiKey" "YOUR_GOOGLE_MAPS_API_KEY" --project Web/Web.csproj
 ```
 
-### 5. Run the Application
+### 6. Run the Application
 Start the web project:
 ```bash
 dotnet run --project Web/Web.csproj
