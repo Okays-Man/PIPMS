@@ -30,7 +30,8 @@ namespace Tests.Integrations
         {
             var claims = new[] {
                 new Claim(ClaimTypes.Name, "Test User"),
-                new Claim(ClaimTypes.NameIdentifier, TestUserId)
+                new Claim(ClaimTypes.NameIdentifier, TestUserId),
+                new Claim(ClaimTypes.Role, "Admin")
             };
             var identity = new ClaimsIdentity(claims, "Test");
             var principal = new ClaimsPrincipal(identity);
